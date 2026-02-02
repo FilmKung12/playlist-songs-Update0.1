@@ -1,0 +1,207 @@
+/* ตั้งค่าพื้นฐาน */
+
+:root {
+    --primary-color: #4a90e2;
+    /* สีฟ้าสดใส */
+    --bg-color: #f4f7f6;
+    /* สีพื้นหลังเทาอ่อน */
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* กล่องหลักตรงกลาง */
+
+.container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 800px;
+    /* จำกัดความกว้างไม่ให้ยืดเกิน */
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    /* เงานุ่มๆ */
+}
+
+
+/* หัวข้อ */
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 2em;
+}
+
+header p {
+    color: #888;
+    margin-top: 5px;
+    font-size: 0.9em;
+}
+
+
+/* ส่วนควบคุม (ค้นหา + Dropdown) */
+
+.control-panel {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    /* ให้ตกบรรทัดได้ถ้าจอมือถือเล็ก */
+}
+
+.search-box {
+    flex: 2;
+    /* ให้ช่องค้นหากว้างกว่า */
+    min-width: 200px;
+}
+
+.filter-box {
+    flex: 1;
+    min-width: 150px;
+}
+
+
+/* ปรับแต่ง Input และ Select */
+
+input,
+select {
+    width: 100%;
+    padding: 12px 15px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+    box-sizing: border-box;
+    /* สำคัญมาก เพื่อไม่ให้ padding ดันกล่องล้น */
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+    background-color: #fff;
+}
+
+
+/* ตาราง */
+
+.table-container {
+    overflow-x: auto;
+    /* เลื่อนซ้ายขวาได้ถ้าจอเล็ก */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    font-weight: 500;
+}
+
+
+/* ปรับความกว้างคอลัมน์ */
+
+.col-no {
+    width: 50px;
+    text-align: center;
+    border-top-left-radius: 8px;
+}
+
+.col-artist {
+    width: 33%;
+    /* เดิม ~30% → เพิ่มขึ้น */
+    text-align: center;
+    word-wrap: break-word;
+}
+
+.col-title {
+    width: auto;
+    text-align: left;
+    padding-left: 20px;
+    word-wrap: break-word;
+}
+
+td:first-child {
+    text-align: center;
+    color: #888;
+    font-weight: bold;
+}
+
+
+/* Effect ตอนเอาเมาส์ชี้แถว */
+
+tbody tr:hover {
+    background-color: #f9fbff;
+    transform: scale(1.01);
+    transition: transform 0.2s;
+    cursor: default;
+}
+
+
+/* Responsive สำหรับมือถือ */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    .control-panel {
+        flex-direction: column;
+    }
+    th,
+    td {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}
+
+.pagination {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.pagination button {
+    margin: 4px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #e0e0e0;
+    cursor: pointer;
+}
+
+.pagination button.active {
+    background: #4a90e2;
+    color: white;
+}

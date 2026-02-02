@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพลย์ลิสต์รวมเพลง</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🎵 เพลย์ลิสต์รวมเพลง</h1>
+        </header>
+
+        <div class="control-panel">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อเพลง หรือ ศิลปิน...">
+            </div>
+
+            <div class="filter-box">
+                <select id="artistSelect">
+                    <option value="">ศิลปินทั้งหมด</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-no">ลำดับ</th>
+                        <th class="col-title">ชื่อเพลง</th>
+                        <th class="col-artist">ศิลปิน</th>
+                    </tr>
+                </thead>
+                <tbody id="songTable"></tbody>
+            </table>
+        </div>
+
+        <!-- ปุ่มเปลี่ยนหน้า (อยู่ล่างสุด) -->
+        <div class="pagination" id="pagination"></div>
+
+
+        <div id="noResult" style="display:none; text-align:center; padding: 20px; color:#888;">
+            ไม่พบข้อมูลเพลงที่ค้นหา
+        </div>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
